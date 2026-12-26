@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Youtube Fixes
 // @namespace    http://tampermonkey.net/
-// @version      1.7.7
+// @version      1.7.8
 // @description  Fixes various UI things on youtube (and maybe some other stuff)
 // @author       Matrix685
 // @match        https://www.youtube.com/*
@@ -135,7 +135,8 @@
 
 			.ytp-ce-hide-button-container,
 			div#cinematics-container,
-			div#cinematics-full-bleed-container { /* things to hide because bad */
+			div#cinematics-full-bleed-container,
+			yt-button-view-model:has(button[aria-label=Ask]) { /* things to hide because bad */
 				display: none !important;
 			}
 
