@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Youtube Fixes
 // @namespace    http://tampermonkey.net/
-// @version      1.7.5
+// @version      1.7.6
 // @description  Fixes various UI things on youtube (and maybe some other stuff)
 // @author       Matrix685
 // @match        https://www.youtube.com/*
@@ -36,20 +36,17 @@
 			let metadataPosition;
 
 			for (const short of referenceShorts) {
-				const metaButton = short.querySelector("div.shortsLockupViewModelHostOutsideMetadata.shortsLockupViewModelHostMetadataRounded");
+				const metaContainer = short.querySelector("div.shortsLockupViewModelHostOutsideMetadata");
 				const image = short.querySelector("a.shortsLockupViewModelHostEndpoint");
 
 				// console.log(short.offsetHeight);
-				if (metaButton.offsetTop != 0) metadataPosition = short.offsetHeight - image.offsetHeight;
+				if (metaContainer.offsetTop != 0) metadataPosition = metaContainer.offsetTop;
 			}
 
 			// console.log(metadataPosition);
 
 			document.documentElement.style.setProperty("--metadata-position", `${metadataPosition}px`);
-		} catch {
-			// console.log("%cfound an oopsie", "color: blue;");
-			// return;
-		}
+		} catch {}
 
 		shorts.forEach((short) => {
 			const shortsContainer = short.parentElement;
@@ -99,9 +96,7 @@
 
 			try {
 				short.querySelector(".shortsLockupViewModelHostOutsideMetadataMenu").style.visibility = "hidden !important";
-			} catch {
-				// console.log("hel");
-			}
+			} catch {}
 
 			short.classList.add("fixed-this-youtube-short-thing");
 		});
@@ -114,12 +109,8 @@
 			    border-radius: 0px !important;
 		    }
 
-			:root { /* position of stupid short button that no one will ever use */
-				--metadata-position: 300px;
-			}
-
 			div.ytGridShelfViewModelGridShelfItem > div.yt-horizontal-list-renderer,
-			div#content > div.yt-horizontal-list-renderer { /* wetter shorts */
+			yt-rich-item-renderer.ytdRichItemRendererHost > div.yt-horizontal-list-renderer { /* wetter shorts */
 				width: 100%;
 				height: 100%;
 			}
@@ -132,9 +123,9 @@
 
 			.its-like-a-button-or-something-idk { /* stupid short button that no one will ever use once again */
 				position: absolute;
-				bottom: var(--metadata-position);
-				top: auto;
-				transform: translateY(110%);
+				bottom: auto;
+				top: var(--metadata-position);
+				margin-top: 3px;
 				right: 0px;
 			}
 
@@ -192,10 +183,7 @@
 
 			try {
 				menu.insertBefore(newItem, previous);
-			} catch {
-				// console.log("%cfound an oopsie", "color: blue;");
-				// return;
-			}
+			} catch {}
 
 			if (previous != null) clearInterval(append);
 		}, 500);
@@ -259,10 +247,7 @@
 
 			ambientToggle.style.fontSize = "2.5em";
 			ambientToggle.style.fontWeight = "bold";
-		} catch {
-			// console.log("%cfound an oopsie", "color: blue;");
-			// return;
-		}
+		} catch {}
 	}
 
 	function fullscreenButton() {
