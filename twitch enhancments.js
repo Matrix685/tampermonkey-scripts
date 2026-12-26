@@ -4,7 +4,7 @@
 // @version      1.0.3
 // @description  A collection of enhancments for me that I want on twitch you're welcome to ignore this (currently just 1)
 // @author       Matrix685
-// @match      https://www.twitch.tv/*
+// @match        https://www.twitch.tv/*
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=twitch.tv
 // @grant        none
 // @downloadURL  https://raw.githubusercontent.com/Matrix685/tampermonkey-scripts/refs/heads/main/twitch%20enhancments.js

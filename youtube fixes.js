@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Youtube Fixes
 // @namespace    http://tampermonkey.net/
-// @version      1.7.6
+// @version      1.7.7
 // @description  Fixes various UI things on youtube (and maybe some other stuff)
 // @author       Matrix685
 // @match        https://www.youtube.com/*
@@ -110,7 +110,7 @@
 		    }
 
 			div.ytGridShelfViewModelGridShelfItem > div.yt-horizontal-list-renderer,
-			yt-rich-item-renderer.ytdRichItemRendererHost > div.yt-horizontal-list-renderer { /* wetter shorts */
+			ytd-rich-item-renderer.ytdRichItemRendererHost > div.yt-horizontal-list-renderer { /* wetter shorts */
 				width: 100%;
 				height: 100%;
 			}
